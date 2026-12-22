@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-23",
+  "models": {
+    "generator": "gemini-3.5-flash",
+    "judge": "gemini-3.5-flash",
+    "embeddings": "gemini-embedding-001 (1536-d)",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  },
+  "dataset": {
+    "questions": 9,
+    "documents": 2,
+    "chunks": 6,
+    "reranked_top_n": 5
+  },
+  "summary": {
+    "n": 9,
+    "hit@k": 1.0,
+    "mrr": 1.0,
+    "recall@k": 1.0,
+    "faithfulness": 1.0,
+    "relevance": 1.0,
+    "refusal_correct": 1.0
+  },
+  "scored_items": {
+    "retrieval_with_expected_sources": 7,
+    "judged": 8,
+    "refusal": 1
+  },
+  "rows": [
+    {
+      "question": "What is the employee leave policy?",
+      "type": "factual",
+      "answer": "Employees are eligible for 24 paid leaves annually, with up to 10 unused days allowed to carry over into the next year [1]. Additionally, up to 12 days of sick leave per year are provided separately from paid leave [1]. Maternity leave is 26 weeks and paternity leave is 4 weeks [1].",
+      "confidence": 1.0,
+      "retrieved_docs": [
+        "HR_Policy.pdf",
+        "HR_Policy.pdf",
+        "Customer_Policy.pdf",
+        "HR_Policy.pdf",
+        "Customer_Policy.pdf"
+      ],
+      "hit@k": 1.0,
+      "mrr": 1.0,
+      "recall@k": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0
+    },
+    {
+      "question": "How many days per week can employees work remotely?",
+      "type": "factual",
+      "answer": "Employees may work remotely up to two days per week with manager approval [1].",
+      "confidence": 1.0,
+      "retrieved_docs": [
+        "HR_Policy.pdf",
+        "HR_Policy.pdf",
+        "Customer_Policy.pdf",
+        "HR_Policy.pdf",
+        "Customer_Policy.pdf"
+      ],
+      "hit@k": 1.0,
+      "mrr": 1.0,
+      "recall@k": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0
+    },
+    {
+      "question": "How long is maternity leave?",
+      "type": "factual",
+      "answer": "Maternity leave is 26 weeks. [1]",
+      "confidence": 1.0,
+      "retrieved_docs": [
+        "HR_Policy.pdf",
+        "Customer_Policy.pdf",
+        "HR_Policy.pdf",
+        "Customer_Policy.pdf",
+        "HR_Policy.pdf"
+      ],
+      "hit@k": 1.0,
+      "mrr": 1.0,
+      "recall@k": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0
+    },
+    {
+      "question": "What is the refund policy?",
+      "type": "factual",
+      "answer": "Refunds are allowed within 30 days of purchase [1]. To request a refund, customers must contact support with their order ID [1]. Refunds are processed to the original payment method within 7 business days [1].",
+      "confidence": 1.0,
+      "retrieved_docs": [
+        "Customer_Policy.pdf",
+        "Customer_Policy.pdf",
+        "HR_Policy.pdf",
+        "HR_Policy.pdf",
+        "HR_Policy.pdf"
+      ],
+      "hit@k": 1.0,
+      "mrr": 1.0,
+      "recall@k": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0
+    },
+    {
+      "question": "How long does it take to process a refund?",
+      "type": "factual",
+      "answer": "Refunds are processed to the original payment method within 7 business days [1].",
+      "confidence": 1.0,
+      "retrieved_docs": [
+        "Customer_Policy.pdf",
+        "HR_Policy.pdf",
+        "Customer_Policy.pdf",
+        "HR_Policy.pdf",
+        "Customer_Policy.pdf"
+      ],
+      "hit@k": 1.0,
+      "mrr": 1.0,
+      "recall@k": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0
+    },
+    {
+      "question": "How long is the product warranty?",
+      "type": "factual",
+      "answer": "All hardware products carry a one-year limited warranty. [1]",
+      "confidence": 1.0,
+      "retrieved_docs": [
+        "Customer_Policy.pdf",
+        "Customer_Policy.pdf",
+        "HR_Policy.pdf",
+        "HR_Policy.pdf",
+        "Customer_Policy.pdf"
+      ],
+      "hit@k": 1.0,
+      "mrr": 1.0,
+      "recall@k": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0
+    },
+    {
+      "question": "What is the leave policy and how long is the product warranty?",
+      "type": "multi_doc",
+      "answer": "Under the leave policy, employees receive 24 paid leaves annually (with up to 10 unused days carried over to the next year), 12 days of separate sick leave per year, 26 weeks of maternity leave, and 4 weeks of paternity leave [1]. Regarding product warranty, all hardware products carry a one-year limited warranty [2].",
+      "confidence": 0.94,
+      "retrieved_docs": [
+        "HR_Policy.pdf",
+        "Customer_Policy.pdf",
+        "Customer_Policy.pdf",
+        "Customer_Policy.pdf",
+        "HR_Policy.pdf"
+      ],
+      "hit@k": 1.0,
+      "mrr": 1.0,
+      "recall@k": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0
+    },
+    {
+      "question": "How many vacation days do contractors get?",
+      "type": "out_of_scope",
+      "answer": "I could not find this information in the knowledge base.",
+      "confidence": 0.0,
+      "retrieved_docs": [
+        "HR_Policy.pdf",
+        "HR_Policy.pdf",
+        "Customer_Policy.pdf",
+        "Customer_Policy.pdf",
+        "HR_Policy.pdf"
+      ],
+      "hit@k": 1.0,
+      "mrr": 1.0,
+      "recall@k": 1.0,
+      "refusal_correct": 1.0
+    },
+    {
+      "question": "What is the policy?",
+      "type": "ambiguous",
+      "answer": "The context includes multiple policies: the Customer Policy, which governs customer purchases, refunds, and support [1][4]; and the HR Policy, which covers employee working hours, code of conduct, leave, and remote work [2][3][5].",
+      "confidence": 0.98,
+      "retrieved_docs": [
+        "Customer_Policy.pdf",
+        "HR_Policy.pdf",
+        "HR_Policy.pdf",
+        "Customer_Policy.pdf",
+        "HR_Policy.pdf"
+      ],
+      "hit@k": 1.0,
+      "mrr": 1.0,
+      "recall@k": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0
+    }
+  ]
+}

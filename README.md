@@ -182,6 +182,41 @@ docker compose up --build
 
 ---
 
+## Evaluation results
+
+Run on 2026-12-23 against the bundled sample documents. Full per-question output: [`eval/baseline_results.json`](eval/baseline_results.json).
+
+| Metric | Result | Questions scored |
+|---|---|---|
+| Hit@k (document level) | 1.0 | 7 |
+| MRR (document level) | 1.0 | 7 |
+| Recall@k (document level) | 1.0 | 7 |
+| Faithfulness (LLM judge) | 1.0 | 8 |
+| Relevance (LLM judge) | 1.0 | 8 |
+| Correct refusal (out of scope) | 1.0 | 1 |
+
+- **Models:** `gemini-3.5-flash` for answers and judging, `gemini-embedding-001` (1536-d), `cross-encoder/ms-marco-MiniLM-L-6-v2` re-ranker. The configured default, `gemini-2.5-flash`, is no longer offered to new API users, so `LLM_MODEL` was overridden.
+- **Dataset:** 9 questions over 2 synthetic documents split into 6 chunks.
+
+Reproduce (with `GEMINI_API_KEY` set):
+
+```bash
+cp sample_docs/* data/raw/
+export LLM_MODEL=gemini-3.5-flash
+python -m scripts.ingest --force
+python -m eval.run_eval
+```
+
+**Limits.** This is a smoke test, not a benchmark:
+
+- The re-ranker keeps 5 of only 6 chunks and retrieval is scored by document name, so perfect retrieval scores are close to guaranteed.
+- The same model writes and judges the answers.
+- Correct refusal rests on a single question.
+- `eval/run_eval.py` also counts the two questions with no expected source as retrieval hits in its printed summary. The table above leaves them out; the result is 1.0 either way.
+- Expected answers are stored in the golden set but not scored automatically.
+
+---
+
 ## Design decisions
 
 - **Page-bounded chunking** so every citation maps to a real page number.

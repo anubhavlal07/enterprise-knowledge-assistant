@@ -1,5 +1,9 @@
 # Enterprise Knowledge Assistant
 
+![Enterprise Knowledge Assistant](docs/banner.png)
+
+![Chat answering a leave policy question with citations](docs/screenshot.png)
+
 A production-oriented **Retrieval-Augmented Generation (RAG)** system that answers
 natural-language questions over a collection of internal company documents
 (HR policies, product docs, FAQs, compliance guidelines, …). It retrieves

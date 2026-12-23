@@ -7,184 +7,1056 @@
     "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2"
   },
   "dataset": {
-    "questions": 9,
-    "documents": 2,
-    "chunks": 6,
+    "questions": 46,
+    "documents": 12,
+    "chunks": 34,
     "reranked_top_n": 5
   },
   "summary": {
-    "n": 9,
-    "hit@k": 1.0,
-    "mrr": 1.0,
-    "recall@k": 1.0,
-    "faithfulness": 1.0,
+    "n": 46,
+    "hit@5": 1.0,
+    "mrr": 0.941,
+    "recall@3": 0.986,
+    "recall@5": 0.986,
+    "doc_recall@5": 0.986,
+    "faithfulness": 0.999,
     "relevance": 1.0,
+    "correctness": 0.986,
+    "false_refusal": 0.027,
     "refusal_correct": 1.0
   },
   "scored_items": {
-    "retrieval_with_expected_sources": 7,
-    "judged": 8,
-    "refusal": 1
+    "hit@5": 37,
+    "mrr": 37,
+    "recall@3": 37,
+    "recall@5": 37,
+    "doc_recall@5": 37,
+    "faithfulness": 39,
+    "relevance": 39,
+    "correctness": 37,
+    "false_refusal": 37,
+    "refusal_correct": 7
+  },
+  "by_type": {
+    "ambiguous": {
+      "n": 2,
+      "hit@5": null,
+      "mrr": null,
+      "recall@3": null,
+      "recall@5": null,
+      "doc_recall@5": null,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": null,
+      "false_refusal": null,
+      "refusal_correct": null
+    },
+    "conflict": {
+      "n": 9,
+      "hit@5": 1.0,
+      "mrr": 0.815,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0,
+      "refusal_correct": null
+    },
+    "factual": {
+      "n": 11,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 0.995,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0,
+      "refusal_correct": null
+    },
+    "multi_doc": {
+      "n": 6,
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 0.917,
+      "recall@5": 0.917,
+      "doc_recall@5": 0.917,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 0.917,
+      "false_refusal": 0.167,
+      "refusal_correct": null
+    },
+    "out_of_scope": {
+      "n": 7,
+      "hit@5": null,
+      "mrr": null,
+      "recall@3": null,
+      "recall@5": null,
+      "doc_recall@5": null,
+      "faithfulness": null,
+      "relevance": null,
+      "correctness": null,
+      "false_refusal": null,
+      "refusal_correct": 1.0
+    },
+    "paraphrase": {
+      "n": 11,
+      "hit@5": 1.0,
+      "mrr": 0.955,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0,
+      "refusal_correct": null
+    }
   },
   "rows": [
     {
       "question": "What is the employee leave policy?",
       "type": "factual",
-      "answer": "Employees are eligible for 24 paid leaves annually, with up to 10 unused days allowed to carry over into the next year [1]. Additionally, up to 12 days of sick leave per year are provided separately from paid leave [1]. Maternity leave is 26 weeks and paternity leave is 4 weeks [1].",
+      "answer": "Under the current HR policy, employees receive 24 paid leaves annually, and up to 10 unused days may be carried over into the next year [1]. Additionally, 12 days of sick leave per year are provided separately, along with 26 weeks of maternity leave and 4 weeks of paternity leave [1]. For employees in Berlin, paid annual leave is 30 days, and a medical certificate is required from the fourth consecutive day of sickness absence [5].",
       "confidence": 1.0,
-      "retrieved_docs": [
-        "HR_Policy.pdf",
-        "HR_Policy.pdf",
-        "Customer_Policy.pdf",
-        "HR_Policy.pdf",
-        "Customer_Policy.pdf"
+      "retrieved_pages": [
+        "HR_Policy.pdf#p3",
+        "HR_Policy_2023_Archived.pdf#p1",
+        "HR_Policy_2023_Archived.pdf#p2",
+        "HR_Policy.pdf#p1",
+        "Germany_Addendum.pdf#p2"
       ],
-      "hit@k": 1.0,
+      "hit@5": 1.0,
       "mrr": 1.0,
-      "recall@k": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
       "faithfulness": 1.0,
-      "relevance": 1.0
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
     },
     {
       "question": "How many days per week can employees work remotely?",
       "type": "factual",
-      "answer": "Employees may work remotely up to two days per week with manager approval [1].",
+      "answer": "Under the standard policy, employees may work remotely up to two days per week with manager approval [1]. For Berlin employees, remote work is permitted up to three days per week by written agreement with their team lead [2]. (Under the archived 2023 policy, remote work was limited to one day per week [3]).",
       "confidence": 1.0,
-      "retrieved_docs": [
-        "HR_Policy.pdf",
-        "HR_Policy.pdf",
-        "Customer_Policy.pdf",
-        "HR_Policy.pdf",
-        "Customer_Policy.pdf"
+      "retrieved_pages": [
+        "HR_Policy.pdf#p2",
+        "Germany_Addendum.pdf#p3",
+        "HR_Policy_2023_Archived.pdf#p3",
+        "HR_Policy.pdf#p3",
+        "HR_Policy_2023_Archived.pdf#p2"
       ],
-      "hit@k": 1.0,
+      "hit@5": 1.0,
       "mrr": 1.0,
-      "recall@k": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
       "faithfulness": 1.0,
-      "relevance": 1.0
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
     },
     {
       "question": "How long is maternity leave?",
       "type": "factual",
-      "answer": "Maternity leave is 26 weeks. [1]",
+      "answer": "Maternity leave is 26 weeks under the current policy [1]. Under the archived 2023 policy, maternity leave was 20 weeks [2].",
       "confidence": 1.0,
-      "retrieved_docs": [
-        "HR_Policy.pdf",
-        "Customer_Policy.pdf",
-        "HR_Policy.pdf",
-        "Customer_Policy.pdf",
-        "HR_Policy.pdf"
+      "retrieved_pages": [
+        "HR_Policy.pdf#p3",
+        "HR_Policy_2023_Archived.pdf#p2",
+        "Employee_Benefits.pdf#p3",
+        "Germany_Addendum.pdf#p2",
+        "Extended_Care_Plan.pdf#p1"
       ],
-      "hit@k": 1.0,
+      "hit@5": 1.0,
       "mrr": 1.0,
-      "recall@k": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
       "faithfulness": 1.0,
-      "relevance": 1.0
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
     },
     {
       "question": "What is the refund policy?",
       "type": "factual",
-      "answer": "Refunds are allowed within 30 days of purchase [1]. To request a refund, customers must contact support with their order ID [1]. Refunds are processed to the original payment method within 7 business days [1].",
+      "answer": "For general purchases, refunds are permitted within 30 days of purchase by contacting support with an order ID, and are processed to the original payment method within 7 business days [1]. For software subscriptions, annual subscriptions can be refunded in full within 14 days of the initial purchase, whereas monthly subscriptions are non-refundable; approved subscription refunds are returned within 10 business days [3].",
       "confidence": 1.0,
-      "retrieved_docs": [
-        "Customer_Policy.pdf",
-        "Customer_Policy.pdf",
-        "HR_Policy.pdf",
-        "HR_Policy.pdf",
-        "HR_Policy.pdf"
+      "retrieved_pages": [
+        "Customer_Policy.pdf#p2",
+        "Customer_Policy.pdf#p1",
+        "Software_Subscription_Terms.pdf#p2",
+        "HR_Policy_2023_Archived.pdf#p1",
+        "HR_Policy.pdf#p3"
       ],
-      "hit@k": 1.0,
+      "hit@5": 1.0,
       "mrr": 1.0,
-      "recall@k": 1.0,
-      "faithfulness": 1.0,
-      "relevance": 1.0
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 0.95,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
     },
     {
       "question": "How long does it take to process a refund?",
       "type": "factual",
-      "answer": "Refunds are processed to the original payment method within 7 business days [1].",
+      "answer": "General refunds are processed to the original payment method within 7 business days [1]. For software subscriptions, approved refunds are returned within 10 business days [2].",
       "confidence": 1.0,
-      "retrieved_docs": [
-        "Customer_Policy.pdf",
-        "HR_Policy.pdf",
-        "Customer_Policy.pdf",
-        "HR_Policy.pdf",
-        "Customer_Policy.pdf"
+      "retrieved_pages": [
+        "Customer_Policy.pdf#p2",
+        "Software_Subscription_Terms.pdf#p2",
+        "Travel_Expense_Policy.pdf#p3",
+        "Data_Retention_Policy.pdf#p2",
+        "Data_Retention_Policy.pdf#p3"
       ],
-      "hit@k": 1.0,
+      "hit@5": 1.0,
       "mrr": 1.0,
-      "recall@k": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
       "faithfulness": 1.0,
-      "relevance": 1.0
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
     },
     {
       "question": "How long is the product warranty?",
       "type": "factual",
-      "answer": "All hardware products carry a one-year limited warranty. [1]",
+      "answer": "Hardware products carry a standard one-year limited warranty [1]. This coverage can be extended to three years in total with the purchase of an optional Extended Care Plan [2].",
       "confidence": 1.0,
-      "retrieved_docs": [
-        "Customer_Policy.pdf",
-        "Customer_Policy.pdf",
-        "HR_Policy.pdf",
-        "HR_Policy.pdf",
-        "Customer_Policy.pdf"
+      "retrieved_pages": [
+        "Customer_Policy.pdf#p3",
+        "Extended_Care_Plan.pdf#p1",
+        "Data_Retention_Policy.pdf#p1",
+        "Customer_Policy.pdf#p2",
+        "Software_Subscription_Terms.pdf#p2"
       ],
-      "hit@k": 1.0,
+      "hit@5": 1.0,
       "mrr": 1.0,
-      "recall@k": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
       "faithfulness": 1.0,
-      "relevance": 1.0
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
     },
     {
       "question": "What is the leave policy and how long is the product warranty?",
       "type": "multi_doc",
-      "answer": "Under the leave policy, employees receive 24 paid leaves annually (with up to 10 unused days carried over to the next year), 12 days of separate sick leave per year, 26 weeks of maternity leave, and 4 weeks of paternity leave [1]. Regarding product warranty, all hardware products carry a one-year limited warranty [2].",
+      "answer": "Under the active leave policy, employees are eligible for 24 paid leaves annually (with up to 10 unused days carried over into the next year), up to 12 days of separate sick leave, 26 weeks of maternity leave, and 4 weeks of paternity leave [1]. All hardware products carry a one-year limited warranty [2], which can be extended to three years in total with the optional Extended Care Plan [5].",
       "confidence": 0.94,
-      "retrieved_docs": [
-        "HR_Policy.pdf",
-        "Customer_Policy.pdf",
-        "Customer_Policy.pdf",
-        "Customer_Policy.pdf",
-        "HR_Policy.pdf"
+      "retrieved_pages": [
+        "HR_Policy.pdf#p3",
+        "Customer_Policy.pdf#p3",
+        "HR_Policy_2023_Archived.pdf#p2",
+        "Customer_Policy.pdf#p2",
+        "Extended_Care_Plan.pdf#p1"
       ],
-      "hit@k": 1.0,
+      "hit@5": 1.0,
       "mrr": 1.0,
-      "recall@k": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
       "faithfulness": 1.0,
-      "relevance": 1.0
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
     },
     {
       "question": "How many vacation days do contractors get?",
       "type": "out_of_scope",
       "answer": "I could not find this information in the knowledge base.",
       "confidence": 0.0,
-      "retrieved_docs": [
-        "HR_Policy.pdf",
-        "HR_Policy.pdf",
-        "Customer_Policy.pdf",
-        "Customer_Policy.pdf",
-        "HR_Policy.pdf"
+      "retrieved_pages": [
+        "Contractor_Handbook.pdf#p2",
+        "Contractor_Handbook.pdf#p3",
+        "Contractor_Handbook.pdf#p1",
+        "HR_Policy.pdf#p3",
+        "HR_Policy_2023_Archived.pdf#p2"
       ],
-      "hit@k": 1.0,
-      "mrr": 1.0,
-      "recall@k": 1.0,
       "refusal_correct": 1.0
     },
     {
       "question": "What is the policy?",
       "type": "ambiguous",
-      "answer": "The context includes multiple policies: the Customer Policy, which governs customer purchases, refunds, and support [1][4]; and the HR Policy, which covers employee working hours, code of conduct, leave, and remote work [2][3][5].",
+      "answer": "The context covers several policies:\n- Customer Policy: Governs customer purchases, refunds, and support [1].\n- HR Policy: Covers employee policies including working hours, code of conduct, general expectations [2], and leave entitlements (24 paid leaves, 12 sick leaves, 26 weeks maternity, and 4 weeks paternity leave) [4]. The 2023 HR Policy edition is archived for audit reference only [3].\n- Software Subscription Terms: Governs cloud software subscriptions [5].",
       "confidence": 0.98,
-      "retrieved_docs": [
-        "Customer_Policy.pdf",
-        "HR_Policy.pdf",
-        "HR_Policy.pdf",
-        "Customer_Policy.pdf",
-        "HR_Policy.pdf"
+      "retrieved_pages": [
+        "Customer_Policy.pdf#p1",
+        "HR_Policy.pdf#p1",
+        "HR_Policy_2023_Archived.pdf#p1",
+        "HR_Policy.pdf#p3",
+        "Software_Subscription_Terms.pdf#p1"
       ],
-      "hit@k": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0
+    },
+    {
+      "question": "How many paid leave days do employees get now, as opposed to under the old 2023 rules?",
+      "type": "conflict",
+      "answer": "Under the current leave policy, employees are eligible for 24 paid leaves annually [2] (with Berlin employees receiving 30 days [3]), as opposed to 18 paid leaves annually under the 2023 rules [1].",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "HR_Policy_2023_Archived.pdf#p2",
+        "HR_Policy.pdf#p3",
+        "Germany_Addendum.pdf#p2",
+        "HR_Policy_2023_Archived.pdf#p3",
+        "Employee_Benefits.pdf#p3"
+      ],
+      "hit@5": 1.0,
       "mrr": 1.0,
-      "recall@k": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "How much annual leave does someone based in the Berlin office receive?",
+      "type": "conflict",
+      "answer": "Employees based in the Berlin office receive 30 days of paid annual leave [1].",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Germany_Addendum.pdf#p2",
+        "Germany_Addendum.pdf#p3",
+        "HR_Policy.pdf#p3",
+        "HR_Policy_2023_Archived.pdf#p2",
+        "Germany_Addendum.pdf#p1"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "I work in Berlin. How many days a week can I work from home?",
+      "type": "conflict",
+      "answer": "As a Berlin employee, you may work from home up to three days per week by written agreement with your team lead [1].",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Germany_Addendum.pdf#p3",
+        "Germany_Addendum.pdf#p2",
+        "HR_Policy.pdf#p2",
+        "HR_Policy_2023_Archived.pdf#p3",
+        "Contractor_Handbook.pdf#p3"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "What did the 2023 HR policy allow for working from home?",
+      "type": "conflict",
+      "answer": "Under the 2023 HR policy, remote work was limited to one day per week with director approval [2].",
+      "confidence": 0.99,
+      "retrieved_pages": [
+        "HR_Policy_2023_Archived.pdf#p1",
+        "HR_Policy_2023_Archived.pdf#p3",
+        "HR_Policy_2023_Archived.pdf#p2",
+        "HR_Policy.pdf#p1",
+        "Germany_Addendum.pdf#p3"
+      ],
+      "hit@5": 1.0,
+      "mrr": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "I bought an annual cloud software plan last week. How long do I have to get my money back?",
+      "type": "conflict",
+      "answer": "Annual subscriptions may be refunded in full within 14 days of the initial purchase [2].",
+      "confidence": 0.87,
+      "retrieved_pages": [
+        "Software_Subscription_Terms.pdf#p1",
+        "Software_Subscription_Terms.pdf#p2",
+        "Extended_Care_Plan.pdf#p1",
+        "Customer_Policy.pdf#p2",
+        "Data_Retention_Policy.pdf#p3"
+      ],
+      "hit@5": 1.0,
+      "mrr": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "How quickly is money returned for an approved software subscription refund?",
+      "type": "conflict",
+      "answer": "Approved software subscription refunds are returned within 10 business days [1].",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Software_Subscription_Terms.pdf#p2",
+        "Customer_Policy.pdf#p2",
+        "Software_Subscription_Terms.pdf#p1",
+        "Travel_Expense_Policy.pdf#p3",
+        "Contractor_Handbook.pdf#p2"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "Can I call support on a Sunday if my company is on the Enterprise tier?",
+      "type": "conflict",
+      "answer": "Yes, customers on the Enterprise tier receive support 24 hours a day, seven days a week [1].",
+      "confidence": 0.98,
+      "retrieved_pages": [
+        "Enterprise_Support_SLA.pdf#p1",
+        "Customer_Policy.pdf#p3",
+        "Enterprise_Support_SLA.pdf#p2",
+        "HR_Policy.pdf#p2",
+        "Customer_Policy.pdf#p2"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "When is support open for customers on the standard tier?",
+      "type": "conflict",
+      "answer": "Standard support is available Monday to Friday, 9 AM to 5 PM. [1]",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Customer_Policy.pdf#p3",
+        "Enterprise_Support_SLA.pdf#p1",
+        "Customer_Policy.pdf#p1",
+        "Data_Retention_Policy.pdf#p2",
+        "Customer_Policy.pdf#p2"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "Once I have finished a business trip, what is the deadline for claiming back what I spent?",
+      "type": "paraphrase",
+      "answer": "Expense claims must be submitted within 30 days of the trip ending [1].",
+      "confidence": 0.86,
+      "retrieved_pages": [
+        "Travel_Expense_Policy.pdf#p3",
+        "Software_Subscription_Terms.pdf#p2",
+        "Customer_Policy.pdf#p2",
+        "Travel_Expense_Policy.pdf#p1",
+        "Contractor_Handbook.pdf#p2"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "How far in advance should I arrange flights through the company?",
+      "type": "paraphrase",
+      "answer": "Employees must book trips through the travel desk at least 14 days before departure [1].",
+      "confidence": 0.93,
+      "retrieved_pages": [
+        "Travel_Expense_Policy.pdf#p1",
+        "Travel_Expense_Policy.pdf#p3",
+        "Customer_Policy.pdf#p2",
+        "Extended_Care_Plan.pdf#p1",
+        "Software_Subscription_Terms.pdf#p2"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "What is the most the company will pay for a night's accommodation without special sign-off?",
+      "type": "paraphrase",
+      "answer": "The company caps hotel costs at 180 US dollars per night unless a director approves a higher rate [1].",
+      "confidence": 0.81,
+      "retrieved_pages": [
+        "Travel_Expense_Policy.pdf#p2",
+        "Employee_Benefits.pdf#p1",
+        "Software_Subscription_Terms.pdf#p3",
+        "Employee_Benefits.pdf#p2",
+        "Germany_Addendum.pdf#p2"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "How much can I spend on food each day when travelling abroad?",
+      "type": "paraphrase",
+      "answer": "The meal allowance for international travel (travelling abroad) is 85 US dollars per day [1].",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Travel_Expense_Policy.pdf#p2",
+        "Employee_Benefits.pdf#p2",
+        "Travel_Expense_Policy.pdf#p3",
+        "Travel_Expense_Policy.pdf#p1",
+        "HR_Policy.pdf#p3"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "My laptop was stolen on the train. How soon must I tell someone?",
+      "type": "paraphrase",
+      "answer": "Suspected security incidents, such as lost or stolen devices, must be reported to the security desk within one hour of discovery [1].",
+      "confidence": 0.8,
+      "retrieved_pages": [
+        "IT_Security_Policy.pdf#p3",
+        "IT_Security_Policy.pdf#p2",
+        "Travel_Expense_Policy.pdf#p3",
+        "Customer_Policy.pdf#p2",
+        "Extended_Care_Plan.pdf#p1"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "What happens if I mistype my password too many times?",
+      "type": "paraphrase",
+      "answer": "Accounts lock for 30 minutes after five failed sign-in attempts [1].",
+      "confidence": 0.8,
+      "retrieved_pages": [
+        "IT_Security_Policy.pdf#p1",
+        "IT_Security_Policy.pdf#p2",
+        "IT_Security_Policy.pdf#p3",
+        "Data_Retention_Policy.pdf#p2",
+        "Customer_Policy.pdf#p2"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "How long can my work computer sit idle before the screen must lock?",
+      "type": "paraphrase",
+      "answer": "Company laptops must lock the screen after 10 minutes of inactivity [1].",
+      "confidence": 0.99,
+      "retrieved_pages": [
+        "IT_Security_Policy.pdf#p2",
+        "IT_Security_Policy.pdf#p1",
+        "IT_Security_Policy.pdf#p3",
+        "Enterprise_Support_SLA.pdf#p2",
+        "HR_Policy.pdf#p2"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "Is there money set aside for me to attend conferences?",
+      "type": "paraphrase",
+      "answer": "Yes, each employee has an annual learning budget of 1,200 US dollars that can be used for courses, books, and conferences [1].",
+      "confidence": 0.81,
+      "retrieved_pages": [
+        "Employee_Benefits.pdf#p2",
+        "Travel_Expense_Policy.pdf#p2",
+        "HR_Policy.pdf#p3",
+        "Customer_Policy.pdf#p3",
+        "Extended_Care_Plan.pdf#p1"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "We are adopting a child. How much paid time off can I take?",
+      "type": "paraphrase",
+      "answer": "Adoptive parents receive 16 weeks of paid adoption leave. [1]",
+      "confidence": 0.99,
+      "retrieved_pages": [
+        "Employee_Benefits.pdf#p3",
+        "HR_Policy.pdf#p3",
+        "HR_Policy_2023_Archived.pdf#p2",
+        "Germany_Addendum.pdf#p2",
+        "Germany_Addendum.pdf#p3"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "How long do you hang on to the CV of someone who was not hired?",
+      "type": "paraphrase",
+      "answer": "Unsuccessful job applications are deleted after 12 months [2].",
+      "confidence": 0.8,
+      "retrieved_pages": [
+        "Germany_Addendum.pdf#p3",
+        "Data_Retention_Policy.pdf#p2",
+        "HR_Policy.pdf#p3",
+        "Contractor_Handbook.pdf#p1",
+        "Data_Retention_Policy.pdf#p3"
+      ],
+      "hit@5": 1.0,
+      "mrr": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "After a customer asks for their account to be wiped, how long can it take?",
+      "type": "paraphrase",
+      "answer": "Closed customer account data is erased within 90 days of a verified deletion request. [1]",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Data_Retention_Policy.pdf#p2",
+        "Customer_Policy.pdf#p2",
+        "Software_Subscription_Terms.pdf#p2",
+        "IT_Security_Policy.pdf#p1",
+        "Data_Retention_Policy.pdf#p1"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "How long are security audit logs kept?",
+      "type": "factual",
+      "answer": "Security audit logs are retained for 18 months [1].",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Data_Retention_Policy.pdf#p3",
+        "IT_Security_Policy.pdf#p3",
+        "Data_Retention_Policy.pdf#p1",
+        "Data_Retention_Policy.pdf#p2",
+        "IT_Security_Policy.pdf#p1"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "What payment terms apply to contractor invoices?",
+      "type": "factual",
+      "answer": "Approved contractor invoices are paid on net 45 day terms [1].",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Contractor_Handbook.pdf#p2",
+        "Contractor_Handbook.pdf#p3",
+        "Data_Retention_Policy.pdf#p1",
+        "Contractor_Handbook.pdf#p1",
+        "Travel_Expense_Policy.pdf#p3"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "How much notice is needed to end a contractor engagement?",
+      "type": "factual",
+      "answer": "Either party may end a contractor engagement by providing 14 calendar days of written notice [1].",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Contractor_Handbook.pdf#p1",
+        "Contractor_Handbook.pdf#p3",
+        "Contractor_Handbook.pdf#p2",
+        "Travel_Expense_Policy.pdf#p3",
+        "Data_Retention_Policy.pdf#p1"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "What is the first response target for a Priority 2 issue?",
+      "type": "factual",
+      "answer": "Priority 2 issues receive a first response within four business hours [1].",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Enterprise_Support_SLA.pdf#p2",
+        "Software_Subscription_Terms.pdf#p3",
+        "Travel_Expense_Policy.pdf#p2",
+        "Employee_Benefits.pdf#p1",
+        "IT_Security_Policy.pdf#p3"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "What uptime does the hosted service target and what happens if it is missed?",
+      "type": "factual",
+      "answer": "The hosted service targets a monthly uptime of 99.9 percent [1]. If uptime falls below this target, affected customers receive a service credit equal to 10 percent of the monthly fee [1].",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Software_Subscription_Terms.pdf#p3",
+        "Enterprise_Support_SLA.pdf#p2",
+        "Data_Retention_Policy.pdf#p2",
+        "HR_Policy.pdf#p2",
+        "Customer_Policy.pdf#p3"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "Does the longer hardware coverage plan pay for a phone I dropped in water?",
+      "type": "conflict",
+      "answer": "No. The Extended Care Plan lengthens hardware coverage to three years [1], but it explicitly excludes accidental damage and liquid damage [3].",
+      "confidence": 0.82,
+      "retrieved_pages": [
+        "Extended_Care_Plan.pdf#p1",
+        "Software_Subscription_Terms.pdf#p1",
+        "Extended_Care_Plan.pdf#p2",
+        "Customer_Policy.pdf#p3",
+        "Enterprise_Support_SLA.pdf#p1"
+      ],
+      "hit@5": 1.0,
+      "mrr": 0.3333333333333333,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "What is the total hardware coverage with the optional care plan, compared with the included warranty?",
+      "type": "multi_doc",
+      "answer": "The included warranty provides one year of limited hardware coverage [3], whereas purchasing the optional Extended Care Plan lengthens total hardware coverage to three years [1].",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Extended_Care_Plan.pdf#p1",
+        "Extended_Care_Plan.pdf#p2",
+        "Customer_Policy.pdf#p3",
+        "Software_Subscription_Terms.pdf#p1",
+        "Employee_Benefits.pdf#p1"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "Compare the refund window for a hardware purchase with that for an annual software subscription.",
+      "type": "multi_doc",
+      "answer": "The refund window for a hardware purchase is within 30 days of purchase [3], whereas the refund window for an annual software subscription is within 14 days of the initial purchase [1].",
+      "confidence": 0.89,
+      "retrieved_pages": [
+        "Software_Subscription_Terms.pdf#p2",
+        "Software_Subscription_Terms.pdf#p1",
+        "Customer_Policy.pdf#p2",
+        "Extended_Care_Plan.pdf#p1",
+        "Customer_Policy.pdf#p1"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "For a new hire in Berlin, how long is probation and when does medical insurance begin?",
+      "type": "multi_doc",
+      "answer": "The probation period for a new Berlin hire is six months [1]. However, I could not find information on when medical insurance begins in the knowledge base.",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Germany_Addendum.pdf#p3",
+        "Germany_Addendum.pdf#p2",
+        "HR_Policy.pdf#p3",
+        "HR_Policy_2023_Archived.pdf#p2",
+        "Extended_Care_Plan.pdf#p1"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "doc_recall@5": 0.5,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 0.5,
+      "false_refusal": 1.0
+    },
+    {
+      "question": "How long are invoices retained, and how often do contractor accounts expire?",
+      "type": "multi_doc",
+      "answer": "Invoices are retained for seven years [3]. Contractor system accounts expire automatically every 90 days unless renewed by a sponsoring manager [1].",
+      "confidence": 1.0,
+      "retrieved_pages": [
+        "Contractor_Handbook.pdf#p3",
+        "Contractor_Handbook.pdf#p2",
+        "Data_Retention_Policy.pdf#p1",
+        "Data_Retention_Policy.pdf#p2",
+        "Data_Retention_Policy.pdf#p3"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "If I lose a company laptop on a work trip, how fast must I report it and what disk protection should it already have?",
+      "type": "multi_doc",
+      "answer": "You must report the lost laptop to the security desk within one hour of discovery [2]. Company laptops must already use full disk encryption [1].",
+      "confidence": 0.84,
+      "retrieved_pages": [
+        "IT_Security_Policy.pdf#p2",
+        "IT_Security_Policy.pdf#p3",
+        "Travel_Expense_Policy.pdf#p3",
+        "Data_Retention_Policy.pdf#p2",
+        "Extended_Care_Plan.pdf#p1"
+      ],
+      "hit@5": 1.0,
+      "mrr": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "doc_recall@5": 1.0,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correctness": 1.0,
+      "false_refusal": 0.0
+    },
+    {
+      "question": "How many shares of stock options do new employees receive?",
+      "type": "out_of_scope",
+      "answer": "I could not find this information in the knowledge base.",
+      "confidence": 0.0,
+      "retrieved_pages": [
+        "Employee_Benefits.pdf#p2",
+        "Germany_Addendum.pdf#p2",
+        "HR_Policy.pdf#p3",
+        "HR_Policy_2023_Archived.pdf#p2",
+        "Germany_Addendum.pdf#p3"
+      ],
+      "refusal_correct": 1.0
+    },
+    {
+      "question": "What is the meal allowance for contractors travelling internationally?",
+      "type": "out_of_scope",
+      "answer": "I could not find this information in the knowledge base.",
+      "confidence": 0.0,
+      "retrieved_pages": [
+        "Travel_Expense_Policy.pdf#p2",
+        "Contractor_Handbook.pdf#p3",
+        "Employee_Benefits.pdf#p2",
+        "Contractor_Handbook.pdf#p2",
+        "Contractor_Handbook.pdf#p1"
+      ],
+      "refusal_correct": 1.0
+    },
+    {
+      "question": "What is the company's policy on bringing pets to the office?",
+      "type": "out_of_scope",
+      "answer": "I could not find this information in the knowledge base.",
+      "confidence": 0.0,
+      "retrieved_pages": [
+        "Customer_Policy.pdf#p1",
+        "Germany_Addendum.pdf#p1",
+        "HR_Policy_2023_Archived.pdf#p1",
+        "HR_Policy.pdf#p1",
+        "Employee_Benefits.pdf#p1"
+      ],
+      "refusal_correct": 1.0
+    },
+    {
+      "question": "What is the first response target for Priority 4 requests on the Enterprise tier?",
+      "type": "out_of_scope",
+      "answer": "I could not find this information in the knowledge base.",
+      "confidence": 0.0,
+      "retrieved_pages": [
+        "Enterprise_Support_SLA.pdf#p2",
+        "Enterprise_Support_SLA.pdf#p1",
+        "Software_Subscription_Terms.pdf#p3",
+        "Customer_Policy.pdf#p2",
+        "Data_Retention_Policy.pdf#p2"
+      ],
+      "refusal_correct": 1.0
+    },
+    {
+      "question": "How much does the Extended Care Plan cost?",
+      "type": "out_of_scope",
+      "answer": "I could not find this information in the knowledge base.",
+      "confidence": 0.0,
+      "retrieved_pages": [
+        "Extended_Care_Plan.pdf#p1",
+        "Extended_Care_Plan.pdf#p2",
+        "Travel_Expense_Policy.pdf#p2",
+        "Employee_Benefits.pdf#p2",
+        "HR_Policy.pdf#p3"
+      ],
+      "refusal_correct": 1.0
+    },
+    {
+      "question": "How many days of paid paternity leave do Berlin contractors receive?",
+      "type": "out_of_scope",
+      "answer": "I could not find this information in the knowledge base.",
+      "confidence": 0.0,
+      "retrieved_pages": [
+        "Germany_Addendum.pdf#p2",
+        "HR_Policy.pdf#p3",
+        "HR_Policy_2023_Archived.pdf#p2",
+        "Germany_Addendum.pdf#p3",
+        "Employee_Benefits.pdf#p3"
+      ],
+      "refusal_correct": 1.0
+    },
+    {
+      "question": "How long do I have to submit it?",
+      "type": "ambiguous",
+      "answer": "The submission timeframe depends on what you are referring to:\n- Expense claims: Must be submitted within 30 days of the trip ending [1].\n- Contractor invoices: Must be submitted monthly, no later than the fifth business day of the following month [2].\n- Refund requests: Must be requested within 30 days of purchase [3].",
+      "confidence": 0.98,
+      "retrieved_pages": [
+        "Travel_Expense_Policy.pdf#p3",
+        "Contractor_Handbook.pdf#p2",
+        "Customer_Policy.pdf#p2",
+        "Enterprise_Support_SLA.pdf#p2",
+        "Data_Retention_Policy.pdf#p3"
+      ],
       "faithfulness": 1.0,
       "relevance": 1.0
     }

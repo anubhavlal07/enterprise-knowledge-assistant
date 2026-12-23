@@ -188,19 +188,23 @@ docker compose up --build
 
 ## Evaluation results
 
-Run on 2026-12-23 against the bundled sample documents. Full per-question output: [`eval/baseline_results.json`](eval/baseline_results.json).
+Run on 2026-12-23 against the bundled sample documents. Full per-question output: [`eval/baseline_results.json`](eval/baseline_results.json). No questions or code were changed after seeing the scores.
 
 | Metric | Result | Questions scored |
 |---|---|---|
-| Hit@k (document level) | 1.0 | 7 |
-| MRR (document level) | 1.0 | 7 |
-| Recall@k (document level) | 1.0 | 7 |
-| Faithfulness (LLM judge) | 1.0 | 8 |
-| Relevance (LLM judge) | 1.0 | 8 |
-| Correct refusal (out of scope) | 1.0 | 1 |
+| Hit@5 (page level) | 1.000 | 37 |
+| MRR (page level) | 0.941 | 37 |
+| Recall@3 (page level) | 0.986 | 37 |
+| Recall@5 (page level) | 0.986 | 37 |
+| Faithfulness (LLM judge) | 0.999 | 39 |
+| Relevance (LLM judge) | 1.000 | 39 |
+| Answer correctness (LLM judge) | 0.986 | 37 |
+| False refusal (answerable questions) | 0.027 | 37 |
+| Correct refusal (out of scope) | 1.000 | 7 |
 
-- **Models:** `gemini-3.5-flash` for answers and judging, `gemini-embedding-001` (1536-d), `cross-encoder/ms-marco-MiniLM-L-6-v2` re-ranker. This is the configured default.
-- **Dataset:** 9 questions over 2 synthetic documents split into 6 chunks.
+- **Models:** `gemini-3.5-flash` for answers and judging, `gemini-embedding-001` (1536-d), `cross-encoder/ms-marco-MiniLM-L-6-v2` re-ranker.
+- **Dataset:** 46 questions (11 factual, 11 paraphrase, 9 conflicting-version, 6 multi-document, 7 out of scope, 2 ambiguous) over 12 synthetic documents about a fictional company, split into 34 chunks of one page each. The re-ranker keeps 5.
+- **The one miss:** asked for a Berlin hire's probation period and when medical insurance begins, retrieval found only the probation page and the answer said the insurance date was not in the knowledge base.
 
 Reproduce (with `GEMINI_API_KEY` set):
 
@@ -210,13 +214,14 @@ python -m scripts.ingest --force
 python -m eval.run_eval
 ```
 
-**Limits.** This is a smoke test, not a benchmark:
+**Limits.**
 
-- The re-ranker keeps 5 of only 6 chunks and retrieval is scored by document name, so perfect retrieval scores are close to guaranteed.
+- The corpus is small, clean and short (one topic per page), so retrieval is still easy. These scores do not predict performance on real company documents.
+- Questions, documents and reference answers were written together by an AI assistant without independent review.
 - The same model writes and judges the answers.
-- Correct refusal rests on a single question.
-- `eval/run_eval.py` also counts the two questions with no expected source as retrieval hits in its printed summary. The table above leaves them out; the result is 1.0 either way.
-- Expected answers are stored in the golden set but not scored automatically.
+- Each result comes from a single run.
+- Out-of-scope refusal is detected by the exact refusal phrase.
+- Conflicting-version questions mostly name the version or product they mean.
 
 ---
 

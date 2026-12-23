@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     google_api_key: str = ""
 
     # --- Models ---
-    llm_model: str = "gemini-2.5-flash"
+    llm_model: str = "gemini-3.5-flash"
     embedding_model: str = "gemini-embedding-001"
     embedding_dim: int = 1536  # gemini-embedding-001 supports 768 / 1536 / 3072
 

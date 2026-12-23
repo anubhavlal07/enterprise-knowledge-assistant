@@ -32,7 +32,7 @@ See `docs/architecture.mmd` for the full diagram.
    fuses them with Reciprocal Rank Fusion (RRF). A cross-encoder re-ranks the
    fused candidates and keeps the top-n above a relevance threshold.
 3. **Generate.** The top chunks become numbered context blocks. The LLM
-   (`gemini-2.5-flash`) answers in JSON mode at temperature 0 under a strict grounding
+   (`gemini-3.5-flash`) answers in JSON mode at temperature 0 under a strict grounding
    contract, returning the answer, the context blocks actually used, and a
    self-reported groundedness flag. The service maps used blocks to
    `{document, page}` citations and computes a confidence heuristic.
@@ -82,6 +82,6 @@ See `docs/architecture.mmd` for the full diagram.
   retried, and the manifest enables incremental indexing.
 - **Cost/latency:** embeddings can be cached; frequent answers can be cached by
   normalized query; the re-ranker can run on GPU or be replaced by a hosted
-  rerank API. Model choice (`gemini-2.5-flash` vs `gemini-2.5-pro`) is a config switch.
+  rerank API. Model choice (`gemini-3.5-flash` vs a larger model) is a config switch.
 - **Observability (future):** per-stage latency, retrieval hit-rate, and
   groundedness can be logged to drive continuous evaluation.

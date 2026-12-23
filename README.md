@@ -49,7 +49,7 @@ Design doc: [`docs/system_design.md`](docs/system_design.md)
 
 | Concern | Choice | Why |
 |---|---|---|
-| LLM | Google `gemini-2.5-flash` (configurable) | Strong grounded QA, low cost, fast. |
+| LLM | Google `gemini-3.5-flash` (configurable) | Strong grounded QA, low cost, fast. |
 | Embeddings | Google `gemini-embedding-001` (1536-d) | Task-type aware (doc vs query); 768/1536/3072 dims. |
 | Vector DB | ChromaDB (persistent) | Zero-infra, metadata filtering; behind an interface. |
 | Keyword | `rank_bm25` | Exact terms/IDs embeddings miss. |
@@ -199,14 +199,13 @@ Run on 2026-12-23 against the bundled sample documents. Full per-question output
 | Relevance (LLM judge) | 1.0 | 8 |
 | Correct refusal (out of scope) | 1.0 | 1 |
 
-- **Models:** `gemini-3.5-flash` for answers and judging, `gemini-embedding-001` (1536-d), `cross-encoder/ms-marco-MiniLM-L-6-v2` re-ranker. The configured default, `gemini-2.5-flash`, is no longer offered to new API users, so `LLM_MODEL` was overridden.
+- **Models:** `gemini-3.5-flash` for answers and judging, `gemini-embedding-001` (1536-d), `cross-encoder/ms-marco-MiniLM-L-6-v2` re-ranker. This is the configured default.
 - **Dataset:** 9 questions over 2 synthetic documents split into 6 chunks.
 
 Reproduce (with `GEMINI_API_KEY` set):
 
 ```bash
 cp sample_docs/* data/raw/
-export LLM_MODEL=gemini-3.5-flash
 python -m scripts.ingest --force
 python -m eval.run_eval
 ```

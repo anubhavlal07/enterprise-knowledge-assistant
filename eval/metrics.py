@@ -10,6 +10,7 @@ import json
 
 from google import genai
 from google.genai import types
+from tenacity import retry, stop_after_attempt, wait_exponential
 
 from src.config import get_settings
 
@@ -50,23 +51,46 @@ _JUDGE_SYSTEM = (
 )
 
 
+_CORRECTNESS_SYSTEM = (
+    "You compare a RAG assistant's answer with the reference answer. Score "
+    "correctness from 0 to 1: 1 means every fact in the reference answer is "
+    "stated and nothing contradicts it, 0.5 means partly right or mixed with a "
+    "conflicting value presented as applicable, 0 means wrong or not answered.\n"
+    "Return ONLY JSON: {\"correctness\": <0-1>}"
+)
+
+
 class AnswerJudge:
     def __init__(self) -> None:
         settings = get_settings()
         self._client = genai.Client(api_key=settings.resolved_api_key)
         self._model = settings.llm_model
 
-    def judge(self, question: str, context: str, answer: str) -> dict:
+    @retry(wait=wait_exponential(min=2, max=30), stop=stop_after_attempt(5), reraise=True)
+    def _ask(self, system: str, contents: str) -> dict:
         resp = self._client.models.generate_content(
             model=self._model,
-            contents=f"Question: {question}\n\nContext:\n{context}\n\nAnswer:\n{answer}",
+            contents=contents,
             config=types.GenerateContentConfig(
-                system_instruction=_JUDGE_SYSTEM,
+                system_instruction=system,
                 temperature=0.0,
                 response_mime_type="application/json",
             ),
         )
-        data = json.loads(resp.text)
+        return json.loads(resp.text)
+
+    def correctness(self, question: str, expected: str, answer: str) -> float:
+        data = self._ask(
+            _CORRECTNESS_SYSTEM,
+            f"Question: {question}\n\nReference answer: {expected}\n\nAnswer:\n{answer}",
+        )
+        return float(data.get("correctness", 0.0))
+
+    def judge(self, question: str, context: str, answer: str) -> dict:
+        data = self._ask(
+            _JUDGE_SYSTEM,
+            f"Question: {question}\n\nContext:\n{context}\n\nAnswer:\n{answer}",
+        )
         return {
             "faithfulness": float(data.get("faithfulness", 0.0)),
             "relevance": float(data.get("relevance", 0.0)),

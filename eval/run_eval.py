@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+from datetime import date
 from pathlib import Path
 from statistics import mean
 
@@ -20,7 +21,8 @@ from eval.metrics import (
     recall_at_k,
     refusal_correct,
 )
-from src.config import ROOT_DIR
+from src.config import ROOT_DIR, get_settings
+from src.ingestion.pipeline import list_indexed_documents
 from src.rag_pipeline import get_pipeline
 
 logging.basicConfig(level=logging.WARNING)
@@ -54,16 +56,22 @@ def main() -> None:
         context = "\n\n".join(c.text for c in result.retrieved)
         answer = result.answer.answer
 
+        retrieved_pages = [f"{c.source}#p{c.page}" for c in result.retrieved]
         row = {
             "question": item["question"],
             "type": item.get("type", "factual"),
             "answer": answer,
             "confidence": result.answer.confidence,
-            "retrieved_docs": retrieved_docs,
-            "hit@k": hit_at_k(retrieved_docs, item.get("expected_sources", [])),
-            "mrr": mrr(retrieved_docs, item.get("expected_sources", [])),
-            "recall@k": recall_at_k(retrieved_docs, item.get("expected_sources", [])),
+            "retrieved_pages": retrieved_pages,
         }
+
+        expected_pages = item.get("expected_pages", [])
+        if expected_pages:
+            row["hit@5"] = hit_at_k(retrieved_pages[:5], expected_pages)
+            row["mrr"] = mrr(retrieved_pages[:5], expected_pages)
+            row["recall@3"] = recall_at_k(retrieved_pages[:3], expected_pages)
+            row["recall@5"] = recall_at_k(retrieved_pages[:5], expected_pages)
+            row["doc_recall@5"] = recall_at_k(retrieved_docs[:5], item["expected_sources"])
 
         refusal = refusal_correct(answer, item.get("type", ""))
         if refusal is not None:
@@ -71,32 +79,68 @@ def main() -> None:
         else:
             scores = judge.judge(item["question"], context, answer)
             row.update(scores)
+            if item.get("expected_answer"):
+                row["correctness"] = judge.correctness(
+                    item["question"], item["expected_answer"], answer
+                )
+                row["false_refusal"] = float("could not find" in answer.lower())
         rows.append(row)
 
     _write_report(rows)
 
 
-def _agg(rows: list[dict], key: str) -> float:
+_METRICS = (
+    "hit@5",
+    "mrr",
+    "recall@3",
+    "recall@5",
+    "doc_recall@5",
+    "faithfulness",
+    "relevance",
+    "correctness",
+    "false_refusal",
+    "refusal_correct",
+)
+
+
+def _agg(rows: list[dict], key: str) -> float | None:
     vals = [r[key] for r in rows if key in r]
-    return round(mean(vals), 3) if vals else 0.0
+    return round(mean(vals), 3) if vals else None
 
 
 def _write_report(rows: list[dict]) -> None:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    summary = {
-        "n": len(rows),
-        "hit@k": _agg(rows, "hit@k"),
-        "mrr": _agg(rows, "mrr"),
-        "recall@k": _agg(rows, "recall@k"),
-        "faithfulness": _agg(rows, "faithfulness"),
-        "relevance": _agg(rows, "relevance"),
-        "refusal_correct": _agg(rows, "refusal_correct"),
+    settings = get_settings()
+    documents = list_indexed_documents()
+    summary = {"n": len(rows), **{key: _agg(rows, key) for key in _METRICS}}
+    types_seen = sorted({r["type"] for r in rows})
+    report = {
+        "date": date.today().isoformat(),
+        "models": {
+            "generator": settings.llm_model,
+            "judge": settings.llm_model,
+            "embeddings": f"{settings.embedding_model} ({settings.embedding_dim}-d)",
+            "reranker": settings.reranker_model,
+        },
+        "dataset": {
+            "questions": len(rows),
+            "documents": len(documents),
+            "chunks": sum(d["chunks"] for d in documents),
+            "reranked_top_n": settings.rerank_top_n,
+        },
+        "summary": summary,
+        "scored_items": {key: sum(1 for r in rows if key in r) for key in _METRICS},
+        "by_type": {
+            kind: {
+                "n": sum(1 for r in rows if r["type"] == kind),
+                **{key: _agg([r for r in rows if r["type"] == kind], key) for key in _METRICS},
+            }
+            for kind in types_seen
+        },
+        "rows": rows,
     }
-
-    (RESULTS_DIR / "report.json").write_text(
-        json.dumps({"summary": summary, "rows": rows}, indent=2), encoding="utf-8"
-    )
+    (RESULTS_DIR / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     lines = ["# Evaluation Report", "", "## Aggregate metrics", ""]
     lines.append("| Metric | Value |")
@@ -104,13 +148,13 @@ def _write_report(rows: list[dict]) -> None:
     for k, v in summary.items():
         lines.append(f"| {k} | {v} |")
     lines += ["", "## Per-question results", ""]
-    lines.append("| Type | Question | Hit@k | MRR | Faith | Rel | Refusal | Conf |")
+    lines.append("| Type | Question | Recall@5 | MRR | Faith | Correct | Refusal | Conf |")
     lines.append("|---|---|---|---|---|---|---|---|")
     for r in rows:
         lines.append(
-            f"| {r['type']} | {r['question'][:40]} | {r.get('hit@k','-')} | "
-            f"{round(r.get('mrr',0),2)} | {r.get('faithfulness','-')} | "
-            f"{r.get('relevance','-')} | {r.get('refusal_correct','-')} | {r['confidence']} |"
+            f"| {r['type']} | {r['question'][:40]} | {r.get('recall@5','-')} | "
+            f"{r.get('mrr','-')} | {r.get('faithfulness','-')} | "
+            f"{r.get('correctness','-')} | {r.get('refusal_correct','-')} | {r['confidence']} |"
         )
     (RESULTS_DIR / "report.md").write_text("\n".join(lines), encoding="utf-8")
 
